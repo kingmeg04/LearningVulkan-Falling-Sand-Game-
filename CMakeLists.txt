@@ -26,6 +26,35 @@ add_executable(VulkanLearning
         src/input.cpp
         src/input.cpp
         include/input.h
+        ZZPP/ZZPP.h
+        ZZPP/vk/Context.cpp
+        ZZPP/vk/Context.h
+        ZZPP/vk/Device.cpp
+        ZZPP/vk/Device.h
+        ZZPP/vk/Swapchain.cpp
+        ZZPP/vk/Swapchain.h
+        ZZPP/vk/Buffer.cpp
+        ZZPP/vk/Buffer.h
+        ZZPP/vk/Image.cpp
+        ZZPP/vk/Image.h
+        ZZPP/vk/Barrier.cpp
+        ZZPP/vk/Barrier.h
+        ZZPP/vk/Render.cpp
+        ZZPP/vk/Render.h
+        ZZPP/vk/Sampler.cpp
+        ZZPP/vk/Sampler.h
+        ZZPP/vk/Pipeline.cpp
+        ZZPP/vk/Pipeline.h
+        ZZPP/vk/Shader.cpp
+        ZZPP/vk/Shader.h
+        ZZPP/vk/Descriptors.cpp
+        ZZPP/vk/Descriptors.h
+        ZZPP/vk/DeletionQueue.cpp
+        ZZPP/vk/DeletionQueue.h
+        ZZPP/vk/FrameData.h
+        ZZPP/vk/FrameData.h
+        ZZPP/vk/VkCommon.h
+        ZZPP/vk/Vma.cpp
 )
 
 # Precompiled header
