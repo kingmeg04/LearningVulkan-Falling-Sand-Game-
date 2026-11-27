@@ -1,5 +1,3 @@
-
-
 #include "DeletionQueue.h"
 
 namespace zzpp {

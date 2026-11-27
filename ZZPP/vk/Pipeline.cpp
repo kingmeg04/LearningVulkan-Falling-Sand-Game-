@@ -1,5 +1,3 @@
-
-
 #include "Pipeline.h"
 
 namespace zzpp {

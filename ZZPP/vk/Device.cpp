@@ -1,5 +1,3 @@
-
-
 #include "Device.h"
 
 namespace zzpp {

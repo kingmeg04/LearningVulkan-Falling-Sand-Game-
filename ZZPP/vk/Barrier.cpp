@@ -1,5 +1,3 @@
-
-
 #include "Barrier.h"
 
 namespace zzpp {

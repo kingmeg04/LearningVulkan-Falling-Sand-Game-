@@ -1,5 +1,3 @@
-
-
 #include "Render.h"
 
 namespace zzpp {

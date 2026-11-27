@@ -1,4 +1,3 @@
-
 #include "Sampler.h"
 
 namespace zzpp {

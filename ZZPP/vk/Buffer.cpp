@@ -1,5 +1,3 @@
-
-
 #include "Buffer.h"
 
 namespace zzpp {

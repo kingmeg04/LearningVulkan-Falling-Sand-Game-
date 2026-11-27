@@ -1,15 +1,18 @@
+#pragma once
 
-#ifndef SHADER_H
-#define SHADER_H
+#include <vector>
+#include <filesystem>
+
+#include "VkCommon.h"
 
 namespace zzpp {
 namespace vk {
 
-class Shader {
+    class Context;
 
-};
+    VkShaderModule createShaderModule(VkDevice, const std::vector<char>& spirv);
+    VkShaderModule loadShaderModule(Context&, const std::filesystem::path&);   // readFile + create
 
 } // vk
 } // zzpp
 
-#endif //SHADER_H

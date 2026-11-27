@@ -1105,7 +1105,7 @@ private:
         rasterizer.polygonMode = VK_POLYGON_MODE_FILL;          // The mode for rendering polygons (alternatives are line and point modes)
         rasterizer.lineWidth = 1.0f;                            // Line width if using a mode other than fill (Any thickness greater than 1.0f requires enabling wideLines GPU feature)
         rasterizer.cullMode = VK_CULL_MODE_BACK_BIT;            // The type of face culling (back or front face culling)
-        rasterizer.frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE;         // Specifies the vertex order to be considered front/back facing
+        rasterizer.frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE; // Specifies the vertex order to be considered front/back facing
         rasterizer.depthBiasEnable = VK_FALSE;                  // The rasterizer has the ability to bias depth values if enabled
         rasterizer.depthBiasConstantFactor = 0.0f; // Optional
         rasterizer.depthBiasClamp = 0.0f; // Optional
@@ -2154,6 +2154,9 @@ private:
         if (vkQueueSubmit(computeQueue, 1, &computeSubmit, computeInFlightFences[currentFrame]) != VK_SUCCESS)
             throw std::runtime_error("failed to submit compute command buffer!");
 
+        std::vector<VkSemaphore> waits;
+        std::vector<VkPipelineStageFlags> stages;
+
         // Graphics
         updateUniformBuffer(currentFrame);
         vkResetFences(device, 1, &inFlightFences[currentFrame]);
@@ -2161,6 +2164,7 @@ private:
         vkResetCommandBuffer(commandBuffers[currentFrame], 0);
         recordCommandBuffer(commandBuffers[currentFrame], imageIndex);
 
+        // Compute
         VkSemaphore waitSemaphores[] = {computeFinishedSemaphores[currentFrame], imageAvailableSemaphores[currentFrame]};
         VkPipelineStageFlags waitStages[] = {VK_PIPELINE_STAGE_VERTEX_INPUT_BIT, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT};
         VkSemaphore signalSemaphores[] = {renderFinishedSemaphores[imageIndex]};
