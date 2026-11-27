@@ -10,7 +10,7 @@ struct GLFWwindow;
 namespace zzpp {
 namespace vk {
 
-    struct Config {
+    struct CtxConfig {
         std::string appName = "ZZPP";
         bool validation = true;
     };
@@ -18,7 +18,7 @@ namespace vk {
     class Context {
     public:
 
-        Context(const Config&, GLFWwindow*);
+        Context(const CtxConfig&, GLFWwindow*);
         ~Context();
         Context(const Context&) = delete;
         Context& operator=(const Context&) = delete;
@@ -36,7 +36,7 @@ namespace vk {
         VkCommandPool createCommandPool(VkCommandPoolCreateFlags flags) const;
 
     private:
-        void createInstance(const Config&);
+        void createInstance(const CtxConfig&);
         void createDebugMessenger();
         void createDevice();
         void createAllocator();

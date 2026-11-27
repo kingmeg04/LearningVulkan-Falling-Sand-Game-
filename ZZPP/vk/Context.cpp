@@ -22,7 +22,7 @@ namespace vk {
         const std::vector<const char*> kDeviceExtensions   = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
     }
 
-    Context::Context(const Config& cfg, GLFWwindow* window) : validation_(cfg.validation) {
+    Context::Context(const CtxConfig& cfg, GLFWwindow* window) : validation_(cfg.validation) {
         createInstance(cfg);
         if (validation_) createDebugMessenger();
         VK_CHECK(glfwCreateWindowSurface(instance_, window, nullptr, &surface_));
@@ -37,7 +37,7 @@ namespace vk {
         createImmediateObjects();
     }
 
-    void Context::createInstance(const Config& cfg) {
+    void Context::createInstance(const CtxConfig& cfg) {
         VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO};
         app.pApplicationName = cfg.appName.c_str();
         app.pEngineName      = "ZZPP";
