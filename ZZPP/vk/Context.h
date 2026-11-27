@@ -10,12 +10,13 @@ struct GLFWwindow;
 namespace zzpp {
 namespace vk {
 
+    struct Config {
+        std::string appName = "ZZPP";
+        bool validation = true;
+    };
+
     class Context {
     public:
-        struct Config {
-            std::string appName = "ZZPP";
-            bool validation = true;
-        };
 
         Context(const Config&, GLFWwindow*);
         ~Context();
@@ -32,9 +33,21 @@ namespace vk {
         const VkPhysicalDeviceProperties& properties() const { return props_; }
 
         void immediateSubmit(const std::function<void(VkCommandBuffer)>& fn);
-        VkCommandPool createCommandPool(VkCommandPoolCreateFlags flags);
+        VkCommandPool createCommandPool(VkCommandPoolCreateFlags flags) const;
 
     private:
+        void createInstance(const Config&);
+        void createDebugMessenger();
+        void createDevice();
+        void createAllocator();
+        void createImmediateObjects();
+
+        #ifdef NDEBUG
+                bool validation_ = false;
+        #else
+                bool validation_ = true;
+        #endif
+
         VkInstance               instance_    = VK_NULL_HANDLE;
         VkDebugUtilsMessengerEXT messenger_   = VK_NULL_HANDLE;
         VkSurfaceKHR             surface_     = VK_NULL_HANDLE;
@@ -43,8 +56,10 @@ namespace vk {
         VkPhysicalDeviceProperties props_{};
         VkDevice                 device_      = VK_NULL_HANDLE;
 
+        // TODO: (only if necessary) change queues to use several queue families to split different types of work
+        // -> this means we'd need to make everything concurrent, which on small render scale increases overall cost
         VkQueue                  queue_       = VK_NULL_HANDLE;
-        uint32_t                 queueFamily_ = ~0u;
+        uint32_t                 queueFamily_ = ~0u;                // only using one queueFamily, as we render at smaller scale (PixelArt)
 
         VkCommandPool            immediatePool_  = VK_NULL_HANDLE;
         VkFence                  immediateFence_ = VK_NULL_HANDLE;
