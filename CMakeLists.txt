@@ -26,7 +26,12 @@ add_executable(VulkanLearning
         src/input.cpp
         src/input.cpp
         include/input.h
+
+    #ZZPP
         ZZPP/ZZPP.h
+    #ZZPP::core
+        ZZPP/core/FileIO.cpp
+    #ZZPP::vk
         ZZPP/vk/Context.cpp
         ZZPP/vk/Context.h
         ZZPP/vk/Device.cpp

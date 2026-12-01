@@ -7,8 +7,11 @@
 
 struct GLFWwindow;
 
+
 namespace zzpp {
 namespace vk {
+
+    struct DeviceCaps;
 
     struct CtxConfig {
         std::string appName = "ZZPP";
@@ -38,7 +41,7 @@ namespace vk {
     private:
         void createInstance(const CtxConfig&);
         void createDebugMessenger();
-        void createDevice();
+        void createDevice(const DeviceCaps& caps);
         void createAllocator();
         void createImmediateObjects();
 

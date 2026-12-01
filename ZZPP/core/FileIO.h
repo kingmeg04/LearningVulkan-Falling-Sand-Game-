@@ -27,6 +27,6 @@
 
 namespace zzpp {
 
-    static std::filesystem::path exeDir();
+    std::filesystem::path exeDir();
 
 } // zzpp

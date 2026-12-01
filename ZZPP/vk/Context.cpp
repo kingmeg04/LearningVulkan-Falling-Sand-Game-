@@ -8,8 +8,7 @@ namespace zzpp {
 namespace vk {
 
     namespace {
-        #ifndef NDEBUG
-        const std::vector<const char*> kValidationLayers   = {"VK_LAYER_KHRONOS_validation"};
+        const std::vector<const char*> kValidationLayers = {"VK_LAYER_KHRONOS_validation"};
 
         VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(
             VkDebugUtilsMessageSeverityFlagBitsEXT severity, VkDebugUtilsMessageTypeFlagsEXT,
@@ -18,8 +17,6 @@ namespace vk {
                 std::cerr << "[vk] " << data->pMessage << "\n";
             return VK_FALSE;
         }
-        #endif
-        const std::vector<const char*> kDeviceExtensions   = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
     }
 
     Context::Context(const CtxConfig& cfg, GLFWwindow* window) : validation_(cfg.validation) {
@@ -27,12 +24,12 @@ namespace vk {
         if (validation_) createDebugMessenger();
         VK_CHECK(glfwCreateWindowSurface(instance_, window, nullptr, &surface_));
 
-        DeviceCaps caps = pickPhysicalDevice(instance_, surface_, kDeviceExtensions);
+        DeviceCaps caps = pickPhysicalDevice(instance_, surface_);
         physical_    = caps.device;
         props_       = caps.properties;
         queueFamily_ = caps.queueFamily;
 
-        createDevice();
+        createDevice(caps);
         createAllocator();
         createImmediateObjects();
     }
@@ -73,7 +70,16 @@ namespace vk {
         if (fn) fn(instance_, &ci, nullptr, &messenger_);
     }
 
-    void Context::createDevice() {
+    void Context::createDevice(const DeviceCaps& caps) {
+        // Extensions to enable: the required ones, plus any optional ones you add to `wanted`.
+        // Only enabled if the GPU actually reports them.
+        ExtMask wanted = requiredExtensions();
+        // wanted[ExtMemoryBudget] = true;   // if enabled, also set VMA_ALLOCATOR_CREATE_EXT_MEMORY_BUDGET_BIT
+
+        std::vector<const char*> deviceExtensions;
+        for (std::size_t i = 0; i < ExtCount; ++i)
+            if (wanted[i] && caps.extensions[i]) deviceExtensions.push_back(kExtNames[i]);
+
         float priority = 1.0f;
         VkDeviceQueueCreateInfo q{VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO};
         q.queueFamilyIndex = queueFamily_;
@@ -85,11 +91,11 @@ namespace vk {
         f13.synchronization2 = VK_TRUE;
 
         VkPhysicalDeviceVulkan12Features f12{VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES};
-        f12.descriptorIndexing                        = VK_TRUE;
-        f12.runtimeDescriptorArray                    = VK_TRUE;
-        f12.descriptorBindingPartiallyBound           = VK_TRUE;
-        f12.descriptorBindingVariableDescriptorCount  = VK_TRUE;
-        f12.shaderSampledImageArrayNonUniformIndexing = VK_TRUE;
+        f12.descriptorIndexing                           = VK_TRUE;
+        f12.runtimeDescriptorArray                       = VK_TRUE;
+        f12.descriptorBindingPartiallyBound              = VK_TRUE;
+        f12.descriptorBindingVariableDescriptorCount     = VK_TRUE;
+        f12.shaderSampledImageArrayNonUniformIndexing    = VK_TRUE;
         f12.descriptorBindingSampledImageUpdateAfterBind = VK_TRUE;
         f12.pNext = &f13;
 
@@ -101,8 +107,8 @@ namespace vk {
         ci.pNext                   = &f2;            // pEnabledFeatures must stay null
         ci.queueCreateInfoCount    = 1;
         ci.pQueueCreateInfos       = &q;
-        ci.enabledExtensionCount   = static_cast<uint32_t>(kDeviceExtensions.size());
-        ci.ppEnabledExtensionNames = kDeviceExtensions.data();
+        ci.enabledExtensionCount   = static_cast<uint32_t>(deviceExtensions.size());
+        ci.ppEnabledExtensionNames = deviceExtensions.data();
         VK_CHECK(vkCreateDevice(physical_, &ci, nullptr, &device_));
 
         vkGetDeviceQueue(device_, queueFamily_, 0, &queue_);

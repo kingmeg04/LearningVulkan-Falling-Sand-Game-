@@ -1,7 +1,7 @@
 #include "FileIO.h"
 
 namespace zzpp {
-    static std::filesystem::path exeDir() {
+    std::filesystem::path exeDir() {
     #ifdef _WIN32
         char buf[APP_MAX_PATH];
         GetModuleFileNameA(nullptr, buf, APP_MAX_PATH);

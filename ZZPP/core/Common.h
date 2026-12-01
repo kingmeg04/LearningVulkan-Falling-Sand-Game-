@@ -1,8 +1,11 @@
-//
-// Created by kingm on 01/12/2026.
-//
+#pragma once
 
-#ifndef COMMON_H
-#define COMMON_H
+#include <cstdint>
+#include <stdexcept>
 
-#endif //COMMON_H
+#ifndef NDEBUG
+#define ZZPP_ASSERT(cond, msg) \
+    do { if (!(cond)) throw std::logic_error(msg); } while (0)
+#else
+    #define ZZPP_ASSERT(cond, msg) ((void)0) // remove check
+#endif
