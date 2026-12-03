@@ -1,12 +1,11 @@
 #pragma once
 
-#include "VkCommon.h"
-
 #include <functional>
 #include <string>
 
-struct GLFWwindow;
+#include "VkCommon.h"
 
+struct GLFWwindow;
 
 namespace zzpp {
 namespace vk {
