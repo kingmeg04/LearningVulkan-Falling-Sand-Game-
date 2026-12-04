@@ -47,6 +47,11 @@ add_executable(VulkanLearning
         ZZPP/vk/Vma.cpp
 )
 
+target_compile_definitions(VulkanLearning PUBLIC
+        VMA_STATIC_VULKAN_FUNCTIONS=0
+        VMA_DYNAMIC_VULKAN_FUNCTIONS=1
+        VMA_VULKAN_VERSION=1003000)
+
 # Precompiled header
 target_precompile_headers(VulkanLearning PRIVATE
     include/pch.h
