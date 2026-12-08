@@ -1,7 +1,6 @@
 #include "Pipeline.h"
 
 #include "Context.h"
-#include "../core/Common.h"     // ZZPP_ASSERT
 
 namespace zzpp {
 namespace vk {
