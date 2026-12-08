@@ -15,7 +15,8 @@ namespace vk {
     };
 
     Buffer createBuffer(Context&, VkDeviceSize size,
-                        VkBufferUsageFlags usage, VmaMemoryUsage memUsage, bool persistentlyMapped = false);
+                        VkBufferUsageFlags usage, VmaMemoryUsage memUsage,
+                        bool persistentlyMapped = false);
 
     // Staging + copy via ctx.immediateSubmit. Returns a GPU-only buffer.
     Buffer createDeviceLocalBuffer(Context&, const void* data, VkDeviceSize size, VkBufferUsageFlags usage);

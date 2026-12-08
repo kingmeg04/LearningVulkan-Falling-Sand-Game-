@@ -29,7 +29,7 @@ namespace vk {
         VkPhysicalDevice physicalDevice() const { return physical_; }
         VkDevice         device()         const { return device_; }
         VkQueue          queue()          const { return queue_; }
-        uint32_t         queueFamily()    const { return queueFamily_; }
+        const uint32_t  *queueFamily()    const { return &queueFamily_; }
         VkSurfaceKHR     surface()        const { return surface_; }
         VmaAllocator     allocator()      const { return allocator_; }
         const VkPhysicalDeviceProperties& properties() const { return props_; }
