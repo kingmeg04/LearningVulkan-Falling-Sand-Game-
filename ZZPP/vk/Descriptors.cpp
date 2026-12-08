@@ -113,7 +113,5 @@ namespace vk {
         bufferInfos_.clear();
         imageInfos_.clear();
     }
-
-
 } // vk
 } // zzpp

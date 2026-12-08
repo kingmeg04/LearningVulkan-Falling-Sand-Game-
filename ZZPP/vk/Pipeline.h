@@ -18,7 +18,7 @@ namespace vk {
 
     class PipelineBuilder {
     public:
-        explicit PipelineBuilder(Context&);
+        explicit PipelineBuilder(Context&, VkPipelineCache cache = VK_NULL_HANDLE);
 
         PipelineBuilder& shaders(VkShaderModule vert, VkShaderModule frag);
         PipelineBuilder& vertexInput(const VkVertexInputBindingDescription&, std::span<const VkVertexInputAttributeDescription>);
@@ -39,7 +39,14 @@ namespace vk {
         static void destroy(Context&, Pipeline&);
 
     private:
-        Context& ctx_;
+        VkPipelineLayout createLayout();
+
+        Context&         ctx_;
+        VkPipelineCache  cache_ = VK_NULL_HANDLE;
+
+        std::vector<VkSpecializationMapEntry> specEntries_;
+        std::vector<uint8_t>                  specData_;
+        bool                                  hasSpec_ = false;
 
         /* Variables used in PipelineBuilder constructor to assign ctx */
 
@@ -66,8 +73,6 @@ namespace vk {
         // Layout inputs
         std::vector<VkDescriptorSetLayout> setLayouts_;
         std::vector<VkPushConstantRange>   pushRanges_;
-
-        VkPipelineCache cache_;        // owned by Context or a PipelineCache class (Used in vkCreateGraphicsPipeline(ctx_.device(), cache_, ...);
     };
 
 } // vk
