@@ -13,6 +13,7 @@ namespace vk {
     VkShaderModule createShaderModule(VkDevice, const std::vector<char>& spirv);
     VkShaderModule loadShaderModule(Context&, const std::filesystem::path&);   // readFile + create
 
+    void destroyShaderModule(Context& ctx, VkShaderModule& module);
 } // vk
 } // zzpp
 

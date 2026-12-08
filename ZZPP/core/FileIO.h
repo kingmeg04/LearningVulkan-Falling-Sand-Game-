@@ -28,5 +28,5 @@
 namespace zzpp {
 
     std::filesystem::path exeDir();
-
+    std::vector<char> readFile(const std::filesystem::path& filepath);
 } // zzpp
