@@ -6,11 +6,11 @@
 namespace zzpp {
 namespace vk {
 
-    // General sync2 transition using the image's tracked state
+    // Tracked version: the source state comes from the image itself
     void transitionImage(VkCommandBuffer, Image&, VkImageLayout newLayout,
                          VkPipelineStageFlags2 dstStage, VkAccessFlags2 dstAccess);
 
-    // Raw-image version for swapchain images (caller supplies old state)
+    // Raw version (swapchain images, or anything without tracked state)
     void transitionImage(VkCommandBuffer, VkImage, VkImageAspectFlags,
                          VkImageLayout oldLayout, VkImageLayout newLayout,
                          VkPipelineStageFlags2 srcStage, VkAccessFlags2 srcAccess,
